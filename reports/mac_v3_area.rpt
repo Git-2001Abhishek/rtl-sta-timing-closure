@@ -1,0 +1,41 @@
+
+6. Printing statistics.
+
+=== mac_v3 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1583        - wires
+     2123        - wire bits
+       22        - public wires
+      211        - public wire bits
+       10        - ports
+       83        - port bits
+     1620  2375.38 cells
+       91   96.824   AND2_X1
+       21    27.93   AND3_X1
+       16   25.536   AND4_X1
+        2     2.66   AOI211_X1
+      128  136.192   AOI21_X1
+        1    1.596   AOI221_X1
+       33    43.89   AOI22_X1
+      146  660.212   DFF_X1
+       50     26.6   INV_X1
+      250    199.5   NAND2_X1
+       35    37.24   NAND3_X1
+        9    11.97   NAND4_X1
+      170   135.66   NOR2_X1
+       14   14.896   NOR3_X1
+        7     9.31   OAI211_X1
+       91   96.824   OAI21_X1
+        1    1.596   OAI221_X1
+       11    14.63   OAI22_X1
+       58   61.712   OR2_X1
+       19    25.27   OR3_X1
+      225    359.1   XNOR2_X1
+      242  386.232   XOR2_X1
+
+   Chip area for module '\mac_v3': 2375.380000
+     of which used for sequential elements: 660.212000 (27.79%)
+

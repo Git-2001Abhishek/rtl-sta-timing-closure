@@ -1,0 +1,95 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/nangate45/lef/NangateOpenCellLibrary.tech.lef, created 22 layers, 27 vias
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/nangate45/lef/NangateOpenCellLibrary.macro.mod.lef, created 135 library cells
+==================== mac_v3 ====================
+---- worst setup path ----
+Startpoint: _3054_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3131_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ _3054_/CK (DFF_X1)
+    13   18.820    0.046    0.124    0.124 ^ _3054_/Q (DFF_X1)
+     3    5.433    0.020    0.031    0.155 v _1629_/ZN (NAND2_X1)
+     2    2.418    0.012    0.061    0.216 v _1631_/Z (XOR2_X1)
+     3    3.723    0.009    0.041    0.257 v _1632_/ZN (AND3_X1)
+     2    3.338    0.023    0.032    0.288 ^ _1663_/ZN (NOR2_X1)
+     2    4.250    0.034    0.061    0.350 ^ _1671_/Z (XOR2_X1)
+     2    3.305    0.026    0.048    0.398 ^ _1697_/ZN (XNOR2_X1)
+     2    4.238    0.033    0.062    0.460 ^ _1703_/Z (XOR2_X1)
+     2    3.305    0.026    0.048    0.509 ^ _1730_/ZN (XNOR2_X1)
+     2    4.238    0.033    0.062    0.571 ^ _1733_/Z (XOR2_X1)
+     2    3.871    0.017    0.029    0.599 v _1762_/ZN (XNOR2_X1)
+     2    2.414    0.013    0.060    0.659 v _1840_/Z (XOR2_X1)
+     2    2.589    0.022    0.024    0.683 ^ _1841_/ZN (OAI21_X1)
+     2    3.628    0.016    0.026    0.710 v _1842_/ZN (OAI21_X1)
+     2    3.894    0.032    0.040    0.750 ^ _1845_/ZN (AOI21_X1)
+     3    5.028    0.017    0.028    0.778 v _1848_/ZN (OAI21_X1)
+     2    2.575    0.025    0.037    0.815 ^ _1850_/ZN (OAI211_X1)
+     3    3.723    0.013    0.023    0.838 v _1853_/ZN (AOI21_X1)
+     1    0.894    0.012    0.075    0.913 v _2480_/ZN (OR3_X1)
+     1    1.062    0.005    0.031    0.944 v _2481_/ZN (AND2_X1)
+                   0.005    0.000    0.944 v _3131_/D (DFF_X1)
+                                     0.944   data arrival time
+
+                   0.000    1.100    1.100   clock clk (rise edge)
+                            0.000    1.100   clock network delay (ideal)
+                           -0.050    1.050   clock uncertainty
+                            0.000    1.050   clock reconvergence pessimism
+                                     1.050 ^ _3131_/CK (DFF_X1)
+                           -0.039    1.011   library setup time
+                                     1.011   data required time
+---------------------------------------------------------------------------------
+                                     1.011   data required time
+                                    -0.944   data arrival time
+---------------------------------------------------------------------------------
+                                     0.068   slack (MET)
+
+
+---- worst hold path ----
+Startpoint: _3117_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _3035_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _3117_/CK (DFF_X1)
+   0.090    0.090 ^ _3117_/Q (DFF_X1)
+   0.019    0.109 v _2493_/ZN (XNOR2_X1)
+   0.024    0.133 ^ _2497_/Z (XOR2_X1)
+   0.000    0.133 ^ _3035_/D (DFF_X1)
+            0.133   data arrival time
+
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.050    0.050   clock uncertainty
+   0.000    0.050   clock reconvergence pessimism
+            0.050 ^ _3035_/CK (DFF_X1)
+   0.008    0.058   library hold time
+            0.058   data required time
+-----------------------------------------------------------
+            0.058   data required time
+           -0.133   data arrival time
+-----------------------------------------------------------
+            0.075   slack (MET)
+
+
+---- violations ----
+Group                                  Slack
+--------------------------------------------
+No paths found.
+
+wns max 0.000
+tns max 0.000
+worst slack max 0.068
+worst slack min 0.075

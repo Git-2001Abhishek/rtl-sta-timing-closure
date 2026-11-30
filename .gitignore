@@ -1,0 +1,4 @@
+lib/
+*.vvp
+*.vcd
+reports/*_synth.log

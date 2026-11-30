@@ -1,0 +1,6 @@
+version   setup WNS  setup TNS worst setup  worst hold    Fmax     area
+               (ns)       (ns)  slack (ns)  slack (ns)   (MHz)   (um^2)
+mac_v1       -0.320     -1.919      -0.320       0.080     704 2063.096000
+mac_v2       -0.190     -0.869      -0.190       0.126     775 2057.510000
+mac_v3        0.000      0.000       0.068       0.075     969 2375.380000
+clock period = 1.1 ns

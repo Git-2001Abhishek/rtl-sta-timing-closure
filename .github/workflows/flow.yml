@@ -1,0 +1,35 @@
+# Runs the full flow (RTL sim, Yosys synthesis, OpenSTA) on every push.
+# Yosys and OpenSTA come from the OpenROAD Docker image.
+name: flow
+on: [push, workflow_dispatch]
+
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download NanGate45 library
+        run: bash get_lib.sh
+      - name: RTL simulation
+        run: |
+          sudo apt-get install -y -qq iverilog > /dev/null
+          iverilog -g2012 -o sim.vvp rtl/*.sv tb/tb_mac.sv && vvp -n sim.vvp | tee sim.log
+          grep -q "TEST PASSED" sim.log
+      - name: Synthesis and STA
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work openroad/orfs:latest bash -c '
+            for t in yosys openroad; do
+              p=$(command -v $t || find / -name $t -type f -perm -u+x 2>/dev/null | head -n 1)
+              [ -n "$p" ] && export PATH=$(dirname $p):$PATH
+            done
+            export LEF_DIR=/OpenROAD-flow-scripts/flow/platforms/nangate45/lef
+            yosys -V; openroad -version
+            STA=openroad bash run_flow.sh'
+      - name: Summary
+        run: cat reports/summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            reports/
+            netlist/
